@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ACID QUIZ — Тест для своих</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <div class="ocean-bg">
+    <div class="leopard-layer" aria-hidden="true"></div>
+    <div class="leopard-layer leopard-layer-2" aria-hidden="true"></div>
+    <div class="gradient-mesh" aria-hidden="true"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
+    <div class="blob blob-5"></div>
+    <div class="blob blob-6"></div>
+    <div class="floating-spots" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="scanlines" aria-hidden="true"></div>
+  </div>
+
+  <main class="app">
+    <!-- START -->
+    <section id="screen-start" class="screen active">
+      <div class="card card-leopard float-slow">
+        <div class="badge">14–15 edition</div>
+        <h1 class="title">
+          <span class="title-line">ACID</span>
+          <span class="title-line title-accent">QUIZ</span>
+        </h1>
+        <p class="subtitle">Выбери режим. 15 секунд на ответ. Кислотный вайб без пощады.</p>
+
+        <div class="mode-picker" id="mode-picker">
+          <button class="mode-card mode-easy" data-mode="easy">
+            <span class="mode-emoji">🌱</span>
+            <span class="mode-name">Легко</span>
+            <span class="mode-desc">10 вопросов</span>
+            <span class="mode-tag">chill mode</span>
+          </button>
+          <button class="mode-card mode-normal selected" data-mode="normal">
+            <span class="mode-emoji">🔥</span>
+            <span class="mode-name">Норм</span>
+            <span class="mode-desc">15 вопросов</span>
+            <span class="mode-tag">main vibe</span>
+          </button>
+          <button class="mode-card mode-hard" data-mode="hard">
+            <span class="mode-emoji">💀</span>
+            <span class="mode-name">Нереал</span>
+            <span class="mode-desc">20 вопросов</span>
+            <span class="mode-tag">no mercy</span>
+          </button>
+        </div>
+
+        <button class="btn btn-primary btn-glow btn-start-epic" id="btn-start">
+          <span>Погнали</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="screen-quiz" class="screen">
+      <header class="hud float-gentle">
+        <div class="hud-item">
+          <span class="hud-label">Вопрос</span>
+          <span class="hud-value" id="question-num">1 / 10</span>
+        </div>
+
+        <div class="timer-wrap" id="timer-wrap">
+          <svg class="timer-ring" viewBox="0 0 44 44">
+            <circle class="timer-bg" cx="22" cy="22" r="18"/>
+            <circle class="timer-progress" id="timer-circle" cx="22" cy="22" r="18"/>
+          </svg>
+          <span class="timer-num" id="timer-num">15</span>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="hud-item hud-score">
+          <span class="hud-label">Счёт</span>
+          <span class="hud-value" id="score-display">0</span>
+        </div>
+      </header>
+
+      <div class="mode-badge-hud" id="mode-badge-hud">НОРМ</div>
+
+      <div class="card card-quiz float-medium">
+        <div class="question-tag" id="question-tag">#1</div>
+        <h2 class="question-text" id="question-text"></h2>
+
+        <div class="answers" id="answers"></div>
+
+        <div class="feedback hidden" id="feedback">
+          <div class="feedback-icon" id="feedback-icon"></div>
+          <p class="feedback-text" id="feedback-text"></p>
+          <button class="btn btn-secondary" id="btn-next">Дальше →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section id="screen-result" class="screen">
+      <div class="card card-result card-leopard float-slow">
+        <div class="result-burst" aria-hidden="true"></div>
+        <p class="result-label">Итог</p>
+
+        <div class="roast-bubble" id="roast-bubble">
+          <span class="roast-text" id="roast-text">лошара</span>
+        </div>
+
+        <h2 class="result-title" id="result-title">Ты огонь!</h2>
+        <div class="result-score-wrap">
+          <span class="result-score" id="result-score">0</span>
+          <span class="result-total" id="result-total">/ 10</span>
+        </div>
+        <p class="result-message" id="result-message"></p>
+        <div class="result-stats">
+          <div class="stat">
+            <span class="stat-num" id="stat-correct">0</span>
+            <span class="stat-label">верно</span>
+          </div>
+          <div class="stat stat-leopard">
+            <span class="stat-num" id="stat-percent">0%</span>
+            <span class="stat-label">точность</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="stat-wrong">0</span>
+            <span class="stat-label">ошибок</span>
+          </div>
+          <div class="stat stat-timeout">
+            <span class="stat-num" id="stat-timeout">0</span>
+            <span class="stat-label">слил по времени</span>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-glow" id="btn-restart">
+          <span>Ещё раз</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <script src="script.js"></script>
+</body>
+</html>
